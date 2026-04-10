@@ -30,7 +30,7 @@ export default function AboutPage() {
                 Our mission is to <span className="text-gradient">empower teams</span> with AI
               </motion.h1>
               <p className="text-xl text-slate-400 leading-relaxed mb-6">
-                Founded in 2024, Lirox began with a simple question: Why is finding actionable information still so hard in the age of AI?
+                Founded in 2026, Lirox began with a simple question: Why is finding actionable information still so hard in the age of AI?
               </p>
               <p className="text-lg text-slate-500 leading-relaxed">
                 We're building a world where information is not just available, but immediately useful. 
