@@ -2,8 +2,9 @@
 
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
-import { ArrowRight, Sparkles, Zap, Shield } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const Hero = () => {
   const containerVariants: Variants = {
@@ -11,93 +12,131 @@ const Hero = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.3,
+        staggerChildren: 0.15,
+        delayChildren: 0.5,
       },
     },
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, x: -50 },
     visible: {
       opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 },
+      x: 0,
+      transition: { duration: 1, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
-  return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-slate-950">
-      {/* Background Gradients */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none animate-pulse-glow" />
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-600/10 blur-[100px] rounded-full pointer-events-none animate-float" />
-      
-      {/* Floating Elements */}
-      <div className="absolute top-1/3 right-1/4 w-24 h-24 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl rotate-12 animate-float pointer-events-none hidden lg:block" />
-      <div className="absolute bottom-1/4 left-1/3 w-16 h-16 bg-blue-500/10 border border-blue-500/20 backdrop-blur-xl rounded-full -rotate-12 animate-float pointer-events-none hidden lg:block" style={{ animationDelay: '2s' }} />
+  const flickerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: [0, 1, 0.2, 1, 0.8, 1],
+      transition: { duration: 1.2, times: [0, 0.1, 0.2, 0.3, 0.4, 1] }
+    }
+  };
 
+  return (
+    <section className="relative min-h-[110vh] flex flex-col justify-center pt-20 overflow-hidden bg-black">
+      {/* Technical Grid Overlay */}
+      <div className="absolute inset-0 grid-bg opacity-40 z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black pointer-events-none z-[2]" />
+      
       <motion.div 
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="container mx-auto px-6 relative z-10 text-center"
+        className="container mx-auto px-6 md:px-16 relative z-10 text-center"
       >
         <motion.div
-          variants={itemVariants}
-          className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8"
+          variants={flickerVariants}
+          className="mb-16"
         >
-          <Sparkles className="w-4 h-4 text-blue-400" />
-          <span className="text-sm font-medium text-slate-300">New: AI-powered market insights v2.0</span>
+          {/* <span className="text-[10px] tracking-[0.5em] uppercase font-bold text-white/40 border border-white/10 px-6 py-3 bg-black/50 backdrop-blur-sm">
+             [ FOUNDRY PROTOCOL / INITIALIZED ]
+          </span> */}
         </motion.div>
 
         <motion.h1
-          variants={itemVariants}
-          className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight text-white"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="text-6xl md:text-[130px] font-black tracking-[-0.04em] mb-12 leading-[0.85] text-white uppercase text-center max-w-[1400px] mx-auto overflow-hidden"
         >
-          AI-powered answers with <br />
-          <span className="text-gradient">actionable insights</span>
+          {["ENGINEERING", "THE", "FUTURE"].map((word, i) => (
+            <motion.span 
+              key={i} 
+              className="inline-block mr-4"
+              variants={{
+                hidden: { opacity: 0, x: -100 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } }
+              }}
+            >
+              {word}
+            </motion.span>
+          ))}
+          <br className="hidden md:block" />
+          {["OF", "AI"].map((word, i) => (
+            <motion.span 
+              key={i} 
+              className={cn("inline-block", word === "AI" ? "text-[#DE6A48]" : "")}
+              variants={{
+                hidden: { opacity: 0, x: -100 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut", delay: 0.3 } }
+              }}
+            >
+              &nbsp;{word}
+            </motion.span>
+          ))}
         </motion.h1>
 
         <motion.p
           variants={itemVariants}
-          className="max-w-2xl mx-auto text-lg md:text-xl text-slate-400 mb-10"
+          className="max-w-3xl mx-auto text-sm md:text-lg text-white/50 mb-16 tracking-[0.2em] leading-relaxed uppercase font-light"
         >
-          Stop searching, start building. Lirox provides the most accurate AI-driven insights 
-          and tool recommendations to accelerate your workflow.
+          LIROX PROVIDES THE SPECIALIZED NEURAL INFRASTRUCTURE <br className="hidden md:block" /> 
+          FOR INSTITUTIONAL-GRADE INTELLIGENCE AND SCALABLE ORCHESTRATION.
         </motion.p>
 
         <motion.div
           variants={itemVariants}
-          className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4"
+          className="flex flex-col sm:flex-row items-center justify-center space-y-8 sm:space-y-0 sm:space-x-12"
         >
-          <Link href="/signup" className="btn-primary flex items-center space-x-2 group">
-            <span>Get Started Free</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <Link href="/signup" className="btn-primary flex items-center space-x-4 group min-w-[280px] justify-center scale-110">
+            <span>START WITH LIROX</span>
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
           </Link>
-          <Link href="/about" className="btn-secondary">
-            View Case Studies
+          <Link href="/about" className="btn-outline min-w-[280px] justify-center scale-110">
+            VIEW SYSTEMS
           </Link>
         </motion.div>
 
-        {/* Feature Highlights */}
+        {/* Dynamic Metric Scroller */}
         <motion.div
           variants={itemVariants}
-          className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto"
+          className="mt-48 pt-20 border-t border-white/5 grid grid-cols-2 lg:grid-cols-4 gap-12 max-w-7xl mx-auto"
         >
           {[
-            { icon: Zap, text: 'Real-time Analysis' },
-            { icon: Shield, text: 'Top Security' },
-            { icon: Sparkles, text: 'Advanced Integration' }
+            { label: 'PRECISION CORE', value: '99.98%' },
+            { label: 'RELAY LATENCY', value: '< 14MS' },
+            { label: 'TOTAL THROUGHPUT', value: '1.8TB/S' },
+            { label: 'NODE CONSENSUS', value: 'VERIFIED' }
           ].map((item, index) => (
-            <div key={index} className="flex items-center justify-center space-x-3 text-slate-400 bg-white/5 py-3 px-6 rounded-2xl border border-white/5">
-              <item.icon className="w-5 h-5 text-blue-500" />
-              <span className="text-sm font-medium">{item.text}</span>
+            <div key={index} className="text-left border-l border-white/10 pl-8">
+              <div className="text-[10px] tracking-[0.3em] uppercase font-bold text-white/20 mb-3">{item.label}</div>
+              <div className="text-3xl font-bold text-white tabular-nums tracking-tighter">{item.value}</div>
             </div>
           ))}
         </motion.div>
       </motion.div>
+
+      {/* Decorative Corner Brackets */}
+      <div className="absolute top-10 left-10 w-20 h-20 border-t-2 border-l-2 border-[#DE6A48]/30 pointer-events-none" />
+      <div className="absolute top-10 right-10 w-20 h-20 border-t-2 border-r-2 border-[#DE6A48]/30 pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-20 h-20 border-b-2 border-l-2 border-[#DE6A48]/30 pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-20 h-20 border-b-2 border-r-2 border-[#DE6A48]/30 pointer-events-none" />
     </section>
   );
 };
 
 export default Hero;
+

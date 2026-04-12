@@ -7,9 +7,10 @@ interface CounterProps {
   value: number;
   direction?: 'up' | 'down';
   suffix?: string;
+  decimals?: number;
 }
 
-const Counter = ({ value, direction = 'up', suffix = '' }: CounterProps) => {
+const Counter = ({ value, direction = 'up', suffix = '', decimals = 0 }: CounterProps) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -19,6 +20,9 @@ const Counter = ({ value, direction = 'up', suffix = '' }: CounterProps) => {
   });
 
   const rounded = useTransform(motionValue, (latest) => {
+    if (decimals > 0) {
+      return latest.toFixed(decimals);
+    }
     if (latest >= 1000000) {
       return (latest / 1000000).toFixed(1) + 'M';
     }

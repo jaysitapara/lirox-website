@@ -4,74 +4,70 @@ import { Twitter, Github, Linkedin, X } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="py-20 border-t border-white/5 bg-slate-950 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[300px] bg-blue-600/5 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+    <footer className="py-32 bg-black border-t border-white/10 relative overflow-hidden">
+      <div className="container mx-auto px-6 md:px-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-32">
           <div className="col-span-1 md:col-span-1">
-            <Link href="/" className="flex items-center space-x-2 mb-8 group">
-              <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <span className="text-white font-bold text-lg">L</span>
+            <Link href="/" className="flex items-center space-x-3 mb-10 group">
+              <div className="w-8 h-8 bg-white flex items-center justify-center shrink-0">
+                <span className="text-black font-black text-xl leading-none">L</span>
               </div>
-              <span className="text-2xl font-bold tracking-tight text-white">Lirox</span>
+              <span className="text-xl font-bold tracking-[0.3em] text-white uppercase">Lirox</span>
             </Link>
-            <p className="text-slate-400 font-medium leading-relaxed mb-8 max-w-xs">
-              The AI platform for high-performance teams. 
-              Get answers, insights, and recommendations in seconds.
+            <p className="text-white/40 text-xs uppercase tracking-widest leading-relaxed mb-10 max-w-xs">
+              THE ENGINEERING FOUNDATION FOR SPECIALIZED AI INTELLIGENCE AT SCALE.
             </p>
-            <div className="flex space-x-4">
-              <Link href="#" className="p-2.5 bg-white/5 border border-white/10 rounded-xl hover:bg-blue-600/20 hover:border-blue-500/50 transition-all group">
-                <X className="w-5 h-5 text-slate-300 group-hover:text-blue-400" />
+            <div className="flex space-x-6">
+              <Link href="#" className="text-white/30 hover:text-white transition-colors">
+                <X className="w-4 h-4" />
               </Link>
-              <Link href="#" className="p-2.5 bg-white/5 border border-white/10 rounded-xl hover:bg-blue-600/20 hover:border-blue-500/50 transition-all group">
-                <Github className="w-5 h-5 text-slate-300 group-hover:text-blue-400" />
+              <Link href="#" className="text-white/30 hover:text-white transition-colors">
+                <Github className="w-4 h-4" />
               </Link>
-              <Link href="#" className="p-2.5 bg-white/5 border border-white/10 rounded-xl hover:bg-blue-600/20 hover:border-blue-500/50 transition-all group">
-                <Linkedin className="w-5 h-5 text-slate-300 group-hover:text-blue-400" />
+              <Link href="#" className="text-white/30 hover:text-white transition-colors">
+                <Linkedin className="w-4 h-4" />
               </Link>
             </div>
           </div>
 
           <div>
-            <h4 className="text-white font-black text-sm uppercase tracking-widest mb-8">Product</h4>
+            <h4 className="text-white font-bold text-[10px] uppercase tracking-[0.4em] mb-10">PLATFORM</h4>
             <ul className="space-y-4">
-              <li><Link href="/features" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">Features</Link></li>
-              <li><Link href="/pricing" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">Pricing</Link></li>
-              <li><Link href="/about" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">API Reference</Link></li>
-              <li><Link href="/features" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">Integrations</Link></li>
+              <li><Link href="/features" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">CORE FEATURES</Link></li>
+              <li><Link href="/blog" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">PLATFORM BLOG</Link></li>
+              <li><Link href="/about" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">DOCUMENTATION</Link></li>
+              <li><Link href="/features" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">NETWORK STATUS</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-black text-sm uppercase tracking-widest mb-8">Company</h4>
+            <h4 className="text-white font-bold text-[10px] uppercase tracking-[0.4em] mb-10">ORGANIZATION</h4>
             <ul className="space-y-4">
-              <li><Link href="/about" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">About Us</Link></li>
-              {/* <li><Link href="/about" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">Careers</Link></li> */}
-              <li><Link href="/about" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">Blog</Link></li>
-              <li><Link href="/contact" className="text-slate-400 hover:text-blue-400 transition-colors font-medium">Contact</Link></li>
+              <li><Link href="/about" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">OUR MISSION</Link></li>
+              <li><Link href="/blog" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">INTELLIGENCE BLOG</Link></li>
+              <li><Link href="/contact" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">OFFICE LOCATIONS</Link></li>
+              <li><Link href="/contact" className="text-white/40 hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">CONTACT UNIT</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-black text-sm uppercase tracking-widest mb-8">Service Status</h4>
-            <div className="glass p-6 rounded-2xl border-white/5">
-               <div className="flex items-center space-x-3 mb-4">
-                  <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                  <span className="text-slate-200 text-sm font-bold">All Systems Operational</span>
+            <h4 className="text-white font-bold text-[10px] uppercase tracking-[0.4em] mb-10">SYSTEM STATUS</h4>
+            <div className="p-8 border border-white/10 bg-[#0A0A0A]">
+               <div className="flex items-center space-x-4 mb-6">
+                  <div className="w-1.5 h-1.5 bg-[#DE6A48] animate-pulse" />
+                  <span className="text-white text-[10px] font-bold tracking-[0.2em] uppercase">ALL SYSTEMS ACTIVE</span>
                </div>
-               <p className="text-slate-500 text-xs font-medium">Global uptime 99.98% over the last 30 days.</p>
+               <p className="text-white/30 text-[9px] uppercase tracking-widest leading-relaxed">INSTITUTIONAL UPTIME 99.98% / RELAY NODES VERIFIED</p>
             </div>
           </div>
         </div>
 
-        <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-widest">
-          <p>© {new Date().getFullYear()} Lirox AI. Engineering Excellence.</p>
-          <div className="mt-6 md:mt-0 flex space-x-8">
-            <Link href="#" className="hover:text-slate-300 transition-colors">Privacy</Link>
-            <Link href="#" className="hover:text-slate-300 transition-colors">Terms</Link>
-            <Link href="#" className="hover:text-slate-300 transition-colors">Security</Link>
+        <div className="pt-16 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-white/20 text-[9px] font-bold uppercase tracking-[0.4em]">
+          <p>© {new Date().getFullYear()} LIROX INTELLIGENCE. ALL RIGHTS RESERVED.</p>
+          <div className="mt-8 md:mt-0 flex space-x-12">
+            <Link href="#" className="hover:text-white transition-colors">PRIVACY PROTOCOL</Link>
+            <Link href="#" className="hover:text-white transition-colors">COMPLIANCE</Link>
+            <Link href="#" className="hover:text-white transition-colors">DATA SECURITY</Link>
           </div>
         </div>
       </div>
@@ -80,3 +76,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import Impact from '@/components/Impact';
 import Features from '@/components/Features';
 import HowItWorks from '@/components/HowItWorks';
 import CTA from '@/components/CTA';
@@ -10,7 +11,7 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="relative bg-slate-950 min-h-screen">
+    <main className="relative bg-black min-h-screen">
       <Navbar />
       
       <motion.div
@@ -19,6 +20,7 @@ export default function Home() {
         transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
         <Hero />
+        <Impact />
         <Features />
         <HowItWorks />
         <CTA />

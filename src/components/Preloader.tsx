@@ -3,28 +3,30 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const PRELOAD_STEPS = [
+  'INITIALIZING NEURAL CORE',
+  'SYNCING GLOBAL NODES',
+  'ESTABLISHING ENCRYPTED RELAY',
+  'D-LINK / VERIFIED',
+  'PROPAGATION / COMPLETE',
+  'FOUNDRY / ONLINE'
+];
+
 const Preloader = () => {
-  const [progress, setProgress] = useState(0);
+  const [randomStep, setRandomStep] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate loading progress
-    const duration = 1000; // 1.8 seconds for the loader
-    const interval = 20;
-    const step = 100 / (duration / interval);
+    // Pick a random step on mount
+    const randomIndex = Math.floor(Math.random() * PRELOAD_STEPS.length);
+    setRandomStep(PRELOAD_STEPS[randomIndex]);
 
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(timer);
-          setTimeout(() => setIsLoading(false), 200);
-          return 100;
-        }
-        return prev + step;
-      });
-    }, interval);
+    // Duration for the preloader to stay visible
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1500);
 
-    return () => clearInterval(timer);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -34,35 +36,65 @@ const Preloader = () => {
           initial={{ opacity: 1 }}
           exit={{ 
             opacity: 0,
-            transition: { duration: 0.8, ease: "easeInOut" } 
+            transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } 
           }}
-          className="fixed inset-0 z-[99999] bg-slate-950 flex flex-col items-center justify-center"
+          className="fixed inset-0 z-[99999] bg-black flex flex-col items-center justify-center selection:bg-[#DE6A48] overflow-hidden"
         >
-          <div className="relative">
-            {/* Brand Logo/Name */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="flex items-center space-x-3 mb-4"
-            >
-              {/* <span className="text-blue-500 font-black text-2xl tracking-tighter">//</span> */}
-              <span className="text-white font-black text-4xl tracking-[0.2em] uppercase">Lirox</span>
-            </motion.div>
+          {/* Scanline & Grid Overlays */}
+          <div className="absolute inset-0 scanline opacity-30 pointer-events-none" />
+          <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" />
+          
+          <div className="relative z-10 w-full max-w-sm px-12">
+            <div className="flex flex-col items-start space-y-12">
+               <motion.div 
+                 initial={{ opacity: 0 }}
+                 animate={{ opacity: 1 }}
+                 className="flex flex-col space-y-4"
+               >
+                 <span className="text-[10px] tracking-[0.5em] uppercase font-black text-[#DE6A48]">
+                    [ BOOT PROTOCOL / LIROX ]
+                 </span>
+                 <div className="h-[2px] w-48 bg-white/10 relative overflow-hidden">
+                    <motion.div 
+                      className="absolute inset-0 bg-white"
+                      initial={{ left: "-100%" }}
+                      animate={{ left: "100%" }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                    />
+                 </div>
+               </motion.div>
 
-            {/* Progress Bar Container */}
-            <div className="w-full h-[2px] bg-white/10 relative overflow-hidden">
-              {/* Actual Progress Bar */}
-              <motion.div
-                className="absolute top-0 left-0 h-full bg-blue-500"
-                style={{ width: `${progress}%` }}
-                transition={{ ease: "linear" }}
-              />
+               <div className="space-y-4 h-24">
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="flex items-center space-x-6 text-white"
+                  >
+                    <span className="text-[14px] font-black tracking-[0.5em] uppercase border-l-2 border-[#DE6A48] pl-6 py-1">
+                       {randomStep}
+                    </span>
+                  </motion.div>
+                  
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 0.1 }}
+                    transition={{ delay: 0.4 }}
+                    className="text-[8px] font-bold text-white tracking-[0.4em] leading-relaxed uppercase"
+                  >
+                    D-CORE NODE ACCESS: GRANTED <br />
+                    B-LINK RELAY STATUS: OPERATIONAL <br />
+                    ENCRYPTION LAYER: ACTIVE [AES-256]
+                  </motion.div>
+               </div>
             </div>
-            
-            {/* Decorative Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-600/10 blur-[80px] rounded-full pointer-events-none" />
           </div>
+
+          {/* Decorative Corner Brackets */}
+          <div className="absolute top-20 left-20 w-16 h-16 border-t border-l border-white/10" />
+          <div className="absolute top-20 right-20 w-16 h-16 border-t border-r border-white/10" />
+          <div className="absolute bottom-20 left-20 w-16 h-16 border-b border-l border-white/10" />
+          <div className="absolute bottom-20 right-20 w-16 h-16 border-b border-r border-white/10" />
         </motion.div>
       )}
     </AnimatePresence>
@@ -70,3 +102,4 @@ const Preloader = () => {
 };
 
 export default Preloader;
+

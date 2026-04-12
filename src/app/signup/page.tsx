@@ -4,138 +4,136 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Github, Chrome, CheckCircle2 } from 'lucide-react';
-
-const benefits = [
-  "Free 14-day trial of Pro",
-  "No credit card required",
-  "Unlimited personal projects",
-  "Access to all integrations"
-];
+import { ArrowLeft, Github, Chrome, ShieldCheck } from 'lucide-react';
 
 export default function SignupPage() {
   const router = useRouter();
 
   return (
-    <main className="min-h-screen flex flex-col md:flex-row bg-slate-950 overflow-hidden">
-      {/* Left side: Info */}
-      <div className="hidden lg:flex flex-1 relative bg-blue-600/5 items-center justify-center p-20 overflow-hidden border-r border-white/5">
-        <div className="absolute top-0 left-0 w-full h-full">
-           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 blur-[150px] rounded-full animate-pulse-glow" />
-        </div>
-        
+    <main className="min-h-screen flex bg-black overflow-hidden selection:bg-[#DE6A48] selection:text-white">
+      {/* Left side: Technical Visual */}
+      <div className="hidden lg:flex flex-1 relative border-r border-white/5 overflow-hidden">
         <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-10 max-w-md"
-        >
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 0.5 }}
+          transition={{ duration: 2 }}
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="absolute inset-0 grid-bg opacity-30 z-[1]" />
+        
+        <div className="relative z-10 w-full h-full flex flex-col justify-between p-24">
            <button 
              onClick={() => router.back()}
-             className="inline-flex items-center space-x-2 text-slate-400 hover:text-white transition-colors mb-12 group"
+             className="inline-flex items-center space-x-6 text-white/40 hover:text-white transition-colors group"
            >
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              <span className="font-bold">Back</span>
+              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-2 transition-transform" />
+              <span className="text-[10px] font-bold tracking-[0.5em] uppercase">SYSTEM / RETURN</span>
            </button>
-           <h1 className="text-5xl font-black text-white mb-8 leading-tight">Join the future of <span className="text-gradient">intelligent work</span></h1>
-           <ul className="space-y-6">
-              {benefits.map((benefit, i) => (
-                <motion.li 
-                  key={i} 
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 + (i * 0.1) }}
-                  className="flex items-center space-x-4 text-slate-300"
-                >
-                   <CheckCircle2 className="w-6 h-6 text-blue-500 shrink-0" />
-                   <span className="text-xl font-medium">{benefit}</span>
-                </motion.li>
-              ))}
-           </ul>
-        </motion.div>
+           
+           <div>
+              <span className="text-[10px] tracking-[0.5em] uppercase font-bold text-[#DE6A48] mb-8 block">
+                 [ DEPLOYMENT / INITIALIZE ]
+              </span>
+              <h2 className="text-6xl font-black text-white uppercase tracking-tighter leading-none mb-8">
+                 JOIN THE <br /> <span className="text-white/20">INTELLIGENCE LAYER</span>
+              </h2>
+              <p className="text-sm text-white/40 uppercase tracking-[0.2em] leading-relaxed max-w-sm">
+                 ESTABLISH YOUR NODE WITHIN THE LIROX ECOSYSTEM TO SCALE YOUR AGENTIC CAPABILITIES.
+              </p>
+           </div>
+           
+           <div className="text-[10px] tracking-[0.3em] uppercase font-bold text-white/20">
+              STABILITY / VERIFIED ALPHA.04
+           </div>
+        </div>
       </div>
 
       {/* Right side: Form */}
-      <div className="flex-1 flex items-center justify-center p-6 md:p-20 relative">
+      <div className="flex-1 flex items-center justify-center p-8 md:p-24 relative overflow-y-auto">
+        <div className="absolute inset-0 grid-bg opacity-5 lg:hidden" />
+        
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="w-full max-w-md"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="w-full max-w-md relative z-10 py-12"
         >
-          <div className="mb-10 text-center lg:text-left">
-             <Link href="/" className="inline-flex items-center space-x-4 mb-8 lg:hidden">
-                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
-                   <span className="text-white font-bold text-xl">L</span>
+          <div className="mb-16 text-center lg:text-left">
+             <div className="inline-block p-4 border border-white/10 mb-10">
+                <ShieldCheck className="w-8 h-8 text-[#DE6A48]" strokeWidth={1} />
+             </div>
+             <h1 className="text-4xl font-black text-white uppercase tracking-tight mb-4">NEW DEPLOYMENT</h1>
+             <p className="text-xs text-white/30 uppercase tracking-[0.3em]">INITIALIZE YOUR SYSTEM IDENTITY AND CREDENTIALS.</p>
+          </div>
+
+          <div className="space-y-4 mb-12">
+             <button className="w-full py-5 px-6 border border-white/10 bg-black text-white hover:border-[#DE6A48] transition-all flex items-center justify-center space-x-4 group">
+                <Chrome className="w-5 h-5 opacity-40 group-hover:opacity-100 transition-opacity" />
+                <span className="text-[10px] font-black tracking-[0.4em] uppercase">LINK / GOOGLE</span>
+             </button>
+             <button className="w-full py-5 px-6 border border-white/10 bg-black text-white hover:border-[#DE6A48] transition-all flex items-center justify-center space-x-4 group">
+                <Github className="w-5 h-5 opacity-40 group-hover:opacity-100 transition-opacity" />
+                <span className="text-[10px] font-black tracking-[0.4em] uppercase">LINK / GITHUB</span>
+             </button>
+          </div>
+
+          <div className="flex items-center space-x-6 mb-12">
+             <div className="flex-1 h-[1px] bg-white/5" />
+             <span className="text-[10px] text-white/20 uppercase tracking-[0.5em] font-bold">OR TERMINAL</span>
+             <div className="flex-1 h-[1px] bg-white/5" />
+          </div>
+
+          <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+             <div className="grid grid-cols-2 gap-8">
+                <div className="space-y-4">
+                   <label className="text-[10px] font-bold text-white/40 tracking-[0.4em] uppercase ml-1">GIVEN NAME</label>
+                   <input 
+                      type="text" 
+                      className="w-full bg-black border border-white/10 p-5 text-white focus:border-[#DE6A48] outline-none transition-all text-xs tracking-[0.2em] placeholder:text-white/10"
+                      placeholder="JANE"
+                   />
                 </div>
-                <span className="text-2xl font-bold text-white">Lirox</span>
-             </Link>
-             <h2 className="text-4xl font-black text-white mb-3">Create Account</h2>
-             <p className="text-slate-400 font-medium">Start your journey with Lirox AI today.</p>
-          </div>
-
-          <div className="space-y-4 mb-10">
-            <button className="w-full py-3.5 px-4 rounded-2xl border border-white/10 bg-white/5 text-white hover:bg-white/10 transition-all flex items-center justify-center space-x-3 font-bold">
-               <Chrome className="w-5 h-5" />
-               <span>Continue with Google</span>
-            </button>
-            <button className="w-full py-3.5 px-4 rounded-2xl border border-white/10 bg-white/5 text-white hover:bg-white/10 transition-all flex items-center justify-center space-x-3 font-bold">
-               <Github className="w-5 h-5" />
-               <span>Continue with GitHub</span>
-            </button>
-          </div>
-
-          <div className="flex items-center space-x-4 py-2 mb-10">
-            <div className="flex-1 h-[1px] bg-white/10" />
-            <span className="text-xs text-slate-500 uppercase font-black tracking-widest">or email</span>
-            <div className="flex-1 h-[1px] bg-white/10" />
-          </div>
-
-          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                 <label className="text-xs font-black text-slate-500 ml-1 uppercase">First Name</label>
-                 <input 
-                    type="text" 
-                    placeholder="Jane"
-                    className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-3.5 text-white focus:border-blue-500 outline-none transition-all font-medium"
-                 />
-              </div>
-              <div className="space-y-2">
-                 <label className="text-xs font-black text-slate-500 ml-1 uppercase">Last Name</label>
-                 <input 
-                    type="text" 
-                    placeholder="Doe"
-                    className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-3.5 text-white focus:border-blue-500 outline-none transition-all font-medium"
-                 />
-              </div>
-            </div>
-            <div className="space-y-2">
-               <label className="text-xs font-black text-slate-500 ml-1 uppercase">Email Address</label>
-               <input 
-                  type="email" 
-                  placeholder="name@company.com"
-                  className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-3.5 text-white focus:border-blue-500 outline-none transition-all font-medium"
-               />
-            </div>
-            <div className="space-y-2">
-               <label className="text-xs font-black text-slate-500 ml-1 uppercase">Password</label>
-               <input 
-                  type="password" 
-                  placeholder="Create a secure password"
-                  className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-3.5 text-white focus:border-blue-500 outline-none transition-all font-medium"
-               />
-            </div>
-            <button className="btn-primary w-full py-4 mt-4">
-               Create Account
-            </button>
+                <div className="space-y-4">
+                   <label className="text-[10px] font-bold text-white/40 tracking-[0.4em] uppercase ml-1">SURNAME</label>
+                   <input 
+                      type="text" 
+                      className="w-full bg-black border border-white/10 p-5 text-white focus:border-[#DE6A48] outline-none transition-all text-xs tracking-[0.2em] placeholder:text-white/10"
+                      placeholder="DOE"
+                   />
+                </div>
+             </div>
+             <div className="space-y-4">
+                <label className="text-[10px] font-bold text-white/40 tracking-[0.4em] uppercase ml-1">IDENTIFIER / EMAIL</label>
+                <input 
+                   type="email" 
+                   className="w-full bg-black border border-white/10 p-5 text-white focus:border-[#DE6A48] outline-none transition-all text-xs tracking-[0.2em] placeholder:text-white/10"
+                   placeholder="USER@DOMAIN.SYS"
+                />
+             </div>
+             <div className="space-y-4">
+                <label className="text-[10px] font-bold text-white/40 tracking-[0.4em] uppercase ml-1">SECRET / PASSWORD</label>
+                <input 
+                   type="password" 
+                   className="w-full bg-black border border-white/10 p-5 text-white focus:border-[#DE6A48] outline-none transition-all text-xs tracking-[0.2em] placeholder:text-white/10"
+                   placeholder="••••••••"
+                />
+             </div>
+             <button className="w-full py-6 bg-white text-black font-black text-[12px] tracking-[0.6em] uppercase hover:bg-[#DE6A48] hover:text-white transition-all">
+                INITIALIZE DEPLOYMENT
+             </button>
           </form>
 
-          <p className="text-center lg:text-left text-slate-400 mt-10 font-medium">
-             Already have an account? <Link href="/login" className="text-blue-500 font-bold hover:underline transition-all">Sign in here</Link>
+          <p className="text-center lg:text-left text-white/30 mt-16 text-[10px] tracking-[0.3em] uppercase">
+             ESTABLISHED UNIT? <Link href="/login" className="text-[#DE6A48] font-black hover:text-white transition-colors">INITIALIZE ACCESS</Link>
           </p>
         </motion.div>
       </div>
     </main>
   );
 }
+

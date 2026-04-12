@@ -7,39 +7,46 @@ import Link from 'next/link';
 
 const CTA = () => {
   return (
-    <div className="py-12 relative w-full overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section className="py-24 relative w-full overflow-hidden bg-black border-t border-white/10">
+      <div className="container mx-auto px-6 md:px-16">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="glass p-12 md:p-20 rounded-[40px] text-center relative overflow-hidden"
+          className="p-16 md:p-32 text-center relative overflow-hidden border border-white/10 bg-[#0A0A0A]"
         >
-          {/* Background decoration */}
-          <div className="absolute -top-40 -left-40 w-80 h-80 bg-blue-600/30 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-purple-600/30 blur-[120px] rounded-full pointer-events-none" />
+          {/* Technical Grid Accent */}
+          <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
-          <h2 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 relative z-10">
-            Ready to <span className="text-gradient">transform</span> <br className="hidden md:block" />
-            your workflow?
-          </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300 mb-10 max-w-2xl mx-auto relative z-10">
-            Join thousands of teams who use Lirox to make faster decisions and build better products.
-          </p>
+          <div className="relative z-10">
+            <span className="text-[10px] tracking-[0.4em] uppercase font-bold text-[#DE6A48] mb-8 block">
+              FINALIZATION LAYER
+            </span>
+            
+            <h2 className="text-5xl md:text-8xl font-bold text-white mb-10 tracking-tighter uppercase leading-none">
+              EQUIP YOUR <br /> <span className="text-white/20">FOUNDATION</span>
+            </h2>
+            
+            <p className="text-base md:text-lg text-white/40 mb-16 max-w-2xl mx-auto uppercase tracking-widest leading-relaxed">
+              Join the new standard of institutional intelligence. <br />
+              Deploy Lirox across your ecosystem today.
+            </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 relative z-10">
-            <Link href="/signup" className="btn-primary flex items-center space-x-2 group scale-110">
-              <span>Start Your Free Trial</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link href="/contact" className="btn-secondary scale-110">
-              Contact Sales
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center justify-center space-y-6 sm:space-y-0 sm:space-x-8">
+              <Link href="/signup" className="btn-primary flex items-center space-x-3 group min-w-[240px] justify-center">
+                <span>GET STARTED</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link href="/contact" className="btn-outline min-w-[240px] justify-center">
+                CONTACT SALES
+              </Link>
+            </div>
           </div>
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
 
 export default CTA;
+
